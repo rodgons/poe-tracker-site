@@ -1,0 +1,310 @@
+<!doctype html>
+<!-- PROTOTYPE, throwaway. Question: what should the POE Tracker landing page look like?
+     Three structurally different variants, switchable via ?variant=A|B|C and the bottom bar (or ← →).
+     Grey boxes are screenshot/clip placeholders; their labels are the shot list. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POE Tracker</title>
+<meta name="description" content="A free companion app for Path of Exile 1 that shows which passive points to take next, right inside the game.">
+<style>
+@font-face { font-family: "Cinzel"; font-weight: 400 900; font-display: swap; src: url("fonts/cinzel-latin.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-weight: 200 900; font-display: swap; src: url("fonts/source-sans-3-latin.woff2") format("woff2"); }
+:root {
+  color-scheme: dark;
+  --scene: #0b0a08; --scene2: #1c1914; --card: #15130f;
+  --ink: #e6dcc8; --dim: #bcb197; --plan: #a29785; --faint: #554a3b; --line: #73644d; --edge: #463c2f;
+  --alloc: #d9b45a; --next: #8888ff; --ok: #7fbf6a; --refund: #e8574b;
+  --alloc-bg: rgba(217,180,90,.11); --next-bg: rgba(136,136,255,.13);
+  --display: "Cinzel", Georgia, serif;
+  --body: "Source Sans 3", -apple-system, "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--scene); color: var(--ink); font: 17px/1.55 var(--body); }
+a { color: var(--alloc); }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: .02em; line-height: 1.2; margin: 0 0 .5em; }
+h1 { font-size: clamp(2rem, 6vw, 3.2rem); color: var(--alloc); }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.1rem; }
+p { margin: 0 0 1em; }
+.dim { color: var(--dim); }
+.plan { color: var(--plan); }
+code { background: var(--card); border: 1px solid var(--edge); padding: 0 .3em; border-radius: 3px; font-size: .9em; }
+.shot { background: repeating-linear-gradient(45deg, #17150f 0 12px, #1b1812 12px 24px); border: 1px dashed var(--line);
+  border-radius: 6px; display: grid; place-items: center; text-align: center; color: var(--plan); font-size: .85rem; padding: 1rem; aspect-ratio: 16/9; }
+.shot b { color: var(--dim); display: block; font-size: .95rem; }
+.btn { display: inline-block; padding: .6em 1.1em; border-radius: 4px; border: 1px solid var(--alloc); color: var(--scene); background: var(--alloc);
+  font-weight: 700; text-decoration: none; }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); font-weight: 600; }
+.badge { display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--next);
+  border: 1px solid var(--next); background: var(--next-bg); padding: .1em .55em; border-radius: 3px; vertical-align: middle; }
+footer { border-top: 1px solid var(--edge); color: var(--plan); font-size: .85rem; padding: 2rem 16px; text-align: center; }
+ul.never li::marker { content: "✕  "; color: var(--refund); }
+ul.reads li::marker { content: "✓  "; color: var(--ok); }
+.variant { display: none; }
+.variant.on { display: block; }
+
+/* ---------- A: classic landing (hero split, alternating blocks, OS download cards) ---------- */
+#A .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+#A header.hero { display: grid; grid-template-columns: 1fr 1.2fr; gap: 2.5rem; align-items: center; padding: 4rem 0 3rem; }
+#A .tag { font-size: 1.2rem; color: var(--ink); }
+#A .who { color: var(--dim); }
+#A .cta { display: flex; gap: .7rem; flex-wrap: wrap; margin: 1.3rem 0 .6rem; }
+#A .meta { font-size: .85rem; color: var(--plan); }
+#A .block { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; padding: 2.5rem 0; border-top: 1px solid var(--edge); }
+#A .block:nth-of-type(even) .shot { order: 2; }
+#A .rules { background: var(--card); border: 1px solid var(--edge); border-radius: 8px; padding: 2rem; margin: 2.5rem 0; }
+#A .rules .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+#A .also { columns: 2; padding-left: 1.2em; }
+#A .os { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1rem 0 2.5rem; }
+#A .os > div { background: var(--card); border: 1px solid var(--edge); border-radius: 8px; padding: 1.2rem; }
+#A .os > div.mine { border-color: var(--alloc); box-shadow: 0 0 0 1px var(--alloc) inset; }
+#A .os h3 { margin-bottom: .2em; }
+#A .os ol { padding-left: 1.2em; font-size: .9rem; color: var(--dim); }
+@media (max-width: 760px) {
+  #A header.hero, #A .block, #A .rules .cols, #A .os { grid-template-columns: 1fr; }
+  #A .block:nth-of-type(even) .shot { order: 0; }
+  #A .also { columns: 1; }
+}
+
+/* ---------- B: announcement post (one narrow column, reads like a README / forum post) ---------- */
+#B article { max-width: 680px; margin: 0 auto; padding: 3.5rem 16px 2rem; }
+#B .byline { color: var(--plan); font-size: .9rem; margin-bottom: 2rem; }
+#B h2 { margin-top: 2.2rem; font-size: 1.25rem; color: var(--alloc); }
+#B .shot { margin: 1.2rem 0 .4rem; }
+#B .cap { color: var(--plan); font-size: .85rem; margin-bottom: 1.5rem; }
+#B ol.steps { padding-left: 1.3em; }
+#B ol.steps li { margin-bottom: .5em; }
+#B table { width: 100%; border-collapse: collapse; font-size: .95rem; margin: .5rem 0 1rem; }
+#B td, #B th { text-align: left; padding: .6rem .5rem; border-bottom: 1px solid var(--edge); vertical-align: top; }
+#B th { color: var(--plan); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; }
+#B details { border: 1px solid var(--edge); border-radius: 6px; padding: .6rem 1rem; margin: .5rem 0; background: var(--card); }
+#B summary { cursor: pointer; font-weight: 600; }
+
+/* ---------- C: show the game (annotated full-width screen, then compact facts) ---------- */
+#C .stage { position: relative; max-width: 1280px; margin: 0 auto; padding: 1rem 16px 0; }
+#C .topline { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem; padding: .8rem 0 1rem; }
+#C .topline h1 { font-size: 1.6rem; margin: 0; }
+#C .screen { position: relative; }
+#C .screen .shot { aspect-ratio: 16/8; border-radius: 10px; }
+#C .call { position: absolute; background: rgba(11,10,8,.92); border: 1px solid var(--alloc); border-radius: 6px; padding: .5rem .7rem;
+  font-size: .85rem; max-width: 240px; }
+#C .call b { color: var(--alloc); display: block; font-family: var(--display); font-size: .9rem; }
+#C .call.c1 { top: 8%; right: 3%; } #C .call.c2 { bottom: 10%; left: 36%; } #C .call.c3 { top: 38%; right: 3%; }
+#C .lede { max-width: 1280px; margin: 0 auto; padding: 1.5rem 16px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; align-items: start; }
+#C .lede .big { font-size: 1.35rem; line-height: 1.4; }
+#C .dl { background: var(--card); border: 1px solid var(--alloc); border-radius: 8px; padding: 1.2rem; }
+#C .dl .row { display: flex; gap: .5rem; flex-wrap: wrap; margin: .7rem 0; }
+#C .strip { max-width: 1280px; margin: 0 auto; padding: 0 16px 2rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+#C .strip > div { border-top: 2px solid var(--alloc); padding-top: .8rem; }
+#C .strip .shot { aspect-ratio: 4/3; margin-bottom: .7rem; }
+#C .touch { max-width: 1280px; margin: 0 auto 2rem; padding: 0 16px; }
+#C .touch .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; border: 1px solid var(--edge); border-radius: 8px; overflow: hidden; }
+#C .touch .grid > div { padding: 1.2rem 1.4rem; background: var(--card); }
+#C .touch .grid > div + div { border-left: 1px solid var(--edge); }
+#C .touch ul { padding-left: 1.2em; margin: 0; }
+#C .install { max-width: 1280px; margin: 0 auto 3rem; padding: 0 16px; }
+#C .tabs { display: flex; gap: .3rem; }
+#C .tabs button { font: inherit; background: var(--card); color: var(--dim); border: 1px solid var(--edge); border-bottom: 0; padding: .5rem 1rem; border-radius: 6px 6px 0 0; cursor: pointer; }
+#C .tabs button.on { color: var(--alloc); border-color: var(--alloc); }
+#C .pane { border: 1px solid var(--alloc); padding: 1.2rem 1.4rem; border-radius: 0 6px 6px 6px; background: var(--card); }
+#C .pane > div { display: none; } #C .pane > div.on { display: block; }
+@media (max-width: 860px) {
+  #C .lede, #C .strip, #C .touch .grid { grid-template-columns: 1fr; }
+  #C .touch .grid > div + div { border-left: 0; border-top: 1px solid var(--edge); }
+  #C .call { position: static; max-width: none; margin-top: .5rem; }
+}
+
+/* ---------- prototype switcher (not part of the design) ---------- */
+#proto { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 99; display: flex; align-items: center; gap: .4rem;
+  background: #fff; color: #111; border-radius: 999px; padding: .3rem .4rem; box-shadow: 0 6px 24px rgba(0,0,0,.6); font: 600 14px/1 system-ui, sans-serif; }
+#proto button { border: 0; background: #111; color: #fff; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 15px; }
+#proto span { padding: 0 .6rem; white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<!-- ======================= A ======================= -->
+<div class="variant" id="A" data-name="Classic landing">
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <h1>POE Tracker</h1>
+        <p class="tag">A free companion app for Path of Exile 1 that shows which passive points to take next, right inside the game.</p>
+        <p class="who">For players levelling a character from a Path of Building build: league starters, alts, or a guide's PoB.</p>
+        <div class="cta">
+          <a class="btn" href="#A-download" id="A-main-dl">Download for macOS</a>
+          <a class="btn ghost" href="https://github.com/rodgons/poe-tracker">Source on GitHub</a>
+        </div>
+        <p class="meta"><span class="badge">Beta</span> v0.x · Free and open source (GPL-3.0) · No account, no ads</p>
+      </div>
+      <div class="shot"><div><b>SHOT 1: hero clip (GIF/MP4, ~8 s, loops)</b>Game in a fight, Alt+P shows the Corner panel top-right, a point is allocated in the game's tree, the panel ticks it off</div></div>
+    </header>
+
+    <section class="block">
+      <div class="shot"><div><b>SHOT 2: Corner panel close-up</b>Mini-tree with next 5 points numbered, inside the game window</div></div>
+      <div><h2>Next points, in the game</h2><p>Paste your PoB, pick the Tree spec, and press <code>Alt+P</code> in game. The Corner panel shows the spec's Mini-tree with the next points numbered. It only ever shows inside the game window.</p></div>
+    </section>
+    <section class="block">
+      <div class="shot"><div><b>SHOT 3: before/after tick-off</b>Same panel, before and after allocating a point: the numbers move on</div></div>
+      <div><h2>It keeps up by itself</h2><p>Points tick off as the game writes them to its <code>Client.txt</code> log. No clicking, no alt-tabbing, nothing to update by hand.</p></div>
+    </section>
+    <section class="block">
+      <div class="shot"><div><b>SHOT 4: Guide panel + Gem panel</b>Guide panel above the skill bar with the current step; Gem panel on the right listing a missing gem</div></div>
+      <div><h2>The rest of the levelling</h2><p>A Guide panel walks the campaign, Acts 1–10, and moves on as you enter each area. A Gem panel lists the gems you're missing. The Items section opens trade searches for your build's gear.</p></div>
+    </section>
+
+    <section class="rules">
+      <h2>What it does and doesn't touch</h2>
+      <p class="dim">GGG doesn't approve any third-party tool, so no one can promise you won't be banned. Here's exactly what POE Tracker does.</p>
+      <div class="cols">
+        <div><h3>It reads</h3><ul class="reads"><li>the game's log file, <code>Client.txt</code></li><li>the clipboard (when you paste a build)</li><li>its own window</li><li>your own public pathofexile.com profile, gem pictures, and the update check</li></ul></div>
+        <div><h3>It never</h3><ul class="never"><li>reads game memory</li><li>injects code</li><li>changes game files</li><li>sends key presses to the game</li></ul></div>
+      </div>
+      <p class="plan">See GGG's <a href="#">third-party tool policy</a>.</p>
+    </section>
+
+    <section>
+      <h2>Also in the main window</h2>
+      <ul class="also dim"><li><b>Tree</b>: the whole spec, every point in order</li><li><b>Gems</b>: your Skill set beside the gems you've socketed</li><li><b>Items</b>: your Item set with Trade links</li><li><b>Guide</b>: the whole Leveling guide by act</li><li><b>Build</b>: several Loadouts, switched automatically per character</li><li><b>Settings</b>: key binds, Next points, game log path</li></ul>
+    </section>
+
+    <section id="A-download" style="padding-top:2rem">
+      <h2>Download</h2>
+      <p class="dim"><span class="badge">Beta</span> Tested on macOS; Windows and Linux builds are available and being tested. Builds are unsigned: here's how to open them. The only official download is <a href="https://github.com/rodgons/poe-tracker/releases/latest">GitHub Releases</a>; updates install themselves and are signed.</p>
+      <div class="os">
+        <div data-os="mac"><h3>macOS</h3><p class="plan">.dmg · tested</p><a class="btn" href="https://github.com/rodgons/poe-tracker/releases/latest">Download</a><ol><li>Drag to Applications, right-click → Open the first time.</li><li>If it says "damaged": <code>xattr -dr com.apple.quarantine "/Applications/POE Tracker.app"</code></li><li>macOS will ask for <b>Input Monitoring</b>: allow it so the hotkey works, then reopen.</li></ol></div>
+        <div data-os="win"><h3>Windows</h3><p class="plan">-setup.exe · being tested</p><a class="btn" href="https://github.com/rodgons/poe-tracker/releases/latest">Download</a><ol><li>Run the installer.</li><li>If SmartScreen warns: More info → Run anyway.</li></ol></div>
+        <div data-os="linux"><h3>Linux</h3><p class="plan">.AppImage · being tested</p><a class="btn" href="https://github.com/rodgons/poe-tracker/releases/latest">Download</a><ol><li>Make it executable and run it (X11 or XWayland).</li></ol></div>
+      </div>
+      <p class="plan">Built on <a href="https://github.com/HeartofPhos/exile-leveling">exile-leveling</a>'s route and <a href="https://github.com/Lailloken/Exile-UI">Exile-UI</a>'s zone layouts.</p>
+    </section>
+  </div>
+  <footer>POE Tracker is a free fan-made tool · <a href="https://github.com/rodgons/poe-tracker">GitHub</a><br>This product isn't affiliated with or endorsed by Grinding Gear Games in any way.</footer>
+</div>
+
+<!-- ======================= B ======================= -->
+<div class="variant" id="B" data-name="Announcement post">
+  <article>
+    <h1>POE Tracker</h1>
+    <p style="font-size:1.15rem">A free companion app for Path of Exile 1 that shows which passive points to take next, right inside the game.</p>
+    <p class="byline">For players levelling from a Path of Building build · Free and open source (GPL-3.0) · No account, no ads · <span class="badge">Beta</span></p>
+
+    <div class="shot"><div><b>SHOT 1: hero clip (GIF/MP4, ~8 s, loops)</b>Alt+P → Corner panel appears in game → a point is allocated → it ticks off</div></div>
+    <p class="cap">Taking a point in game: the Corner panel ticks it off and numbers the next ones.</p>
+
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li>Paste a PoB code or a pobb.in / pastebin link, pick the Tree spec, and name your character.</li>
+      <li>In game, press <code>Alt+P</code> (<code>⌥P</code> on macOS). The Corner panel shows the Mini-tree with the next points numbered.</li>
+      <li>Play. Points tick off by themselves as the game writes them to <code>Client.txt</code>.</li>
+    </ol>
+    <p class="dim">It also has a Guide panel for the campaign (Acts 1–10, moves on as you enter each area), a Gem panel for missing gems, and an Items section with trade links.</p>
+    <div class="shot" style="aspect-ratio:21/9"><div><b>SHOT 4: the three in-game panels together</b>Corner, Guide and Gem panels in one frame</div></div>
+
+    <h2>What it does and doesn't touch</h2>
+    <p>GGG doesn't approve any third-party tool, so no one can promise you won't be banned. Here's exactly what POE Tracker does: it reads the game's log file, the clipboard and its own window. It <b>never</b> reads game memory, injects code, changes game files or sends key presses to the game. Its only network requests are your own public pathofexile.com profile, gem pictures and the update check. GGG's <a href="#">third-party tool policy</a>.</p>
+
+    <h2>Download</h2>
+    <p class="dim">Tested on macOS; Windows and Linux builds are available and being tested. Builds are unsigned. The only official download is GitHub Releases.</p>
+    <table>
+      <tr><th>System</th><th>File</th><th>Status</th><th></th></tr>
+      <tr><td>macOS</td><td><code>.dmg</code></td><td>tested</td><td><a href="https://github.com/rodgons/poe-tracker/releases/latest">Download</a></td></tr>
+      <tr><td>Windows</td><td><code>-setup.exe</code></td><td>being tested</td><td><a href="https://github.com/rodgons/poe-tracker/releases/latest">Download</a></td></tr>
+      <tr><td>Linux</td><td><code>.AppImage</code></td><td>being tested</td><td><a href="https://github.com/rodgons/poe-tracker/releases/latest">Download</a></td></tr>
+    </table>
+    <details><summary>Opening it on macOS</summary><p>Drag to Applications, right-click → Open the first time. If it says it's damaged, run <code>xattr -dr com.apple.quarantine "/Applications/POE Tracker.app"</code>. Allow <b>Input Monitoring</b> when asked so the hotkey works, then reopen.</p></details>
+    <details><summary>Opening it on Windows</summary><p>If SmartScreen warns: More info → Run anyway.</p></details>
+    <details><summary>Opening it on Linux</summary><p>Make the AppImage executable and run it (X11 or XWayland).</p></details>
+    <p class="dim" style="margin-top:1rem">Updates install themselves and are signed.</p>
+
+    <h2>Credits & feedback</h2>
+    <p class="dim">The Leveling guide's route comes from <a href="https://github.com/HeartofPhos/exile-leveling">exile-leveling</a>; zone layouts are traced from <a href="https://github.com/Lailloken/Exile-UI">Exile-UI</a>. Found a bug or have an idea? <a href="https://github.com/rodgons/poe-tracker/issues">Open an issue</a>.</p>
+  </article>
+  <footer>This product isn't affiliated with or endorsed by Grinding Gear Games in any way.</footer>
+</div>
+
+<!-- ======================= C ======================= -->
+<div class="variant" id="C" data-name="Show the game">
+  <div class="stage">
+    <div class="topline"><h1>POE Tracker</h1><span class="plan"><span class="badge">Beta</span> Free · open source · <a href="https://github.com/rodgons/poe-tracker">GitHub</a></span></div>
+    <div class="screen">
+      <div class="shot"><div><b>SHOT 5: full game screen, all three panels showing</b>1920×1080 in game, mid-campaign: Corner panel top-right, Gem panel right edge, Guide panel above the skill bar</div></div>
+      <div class="call c1"><b>Corner panel</b>Your next points, numbered. Ticks off by itself.</div>
+      <div class="call c3"><b>Gem panel</b>The gems your build still needs.</div>
+      <div class="call c2"><b>Guide panel</b>The current campaign step; moves on as you enter areas.</div>
+    </div>
+  </div>
+  <section class="lede">
+    <div>
+      <p class="big">A free companion app for Path of Exile 1 that shows which passive points to take next, right inside the game.</p>
+      <p class="dim">For players levelling a character from a Path of Building build: league starters, alts, or a guide's PoB. Paste the build once; the rest follows the game's own log.</p>
+    </div>
+    <div class="dl">
+      <b>Download</b> <span class="plan">· v0.x, unsigned</span>
+      <div class="row"><a class="btn" href="#C-install">macOS</a><a class="btn ghost" href="#C-install">Windows</a><a class="btn ghost" href="#C-install">Linux</a></div>
+      <span class="plan" style="font-size:.85rem">Tested on macOS; Windows and Linux being tested. GitHub Releases is the only official download.</span>
+    </div>
+  </section>
+  <section class="strip">
+    <div><div class="shot"><div><b>SHOT 2</b>Corner panel close-up</div></div><h3>Next points, in the game</h3><p class="dim">Press Alt+P: the Mini-tree with the next points numbered, only inside the game window.</p></div>
+    <div><div class="shot"><div><b>SHOT 3</b>before/after tick-off</div></div><h3>It keeps up by itself</h3><p class="dim">Points tick off as the game writes them to <code>Client.txt</code>. No clicking.</p></div>
+    <div><div class="shot"><div><b>SHOT 6</b>Main window, Guide or Items section</div></div><h3>The rest of the levelling</h3><p class="dim">Acts 1–10 guide, missing gems, trade links for your build's gear.</p></div>
+  </section>
+  <section class="touch">
+    <h2>What it does and doesn't touch</h2>
+    <p class="dim">GGG doesn't approve any third-party tool, so no one can promise you won't be banned. Here's exactly what POE Tracker does. <a href="#">GGG's policy</a></p>
+    <div class="grid">
+      <div><h3>Reads</h3><ul class="reads"><li><code>Client.txt</code></li><li>the clipboard</li><li>its own window</li></ul></div>
+      <div><h3>Fetches</h3><ul class="reads"><li>your public pathofexile.com profile</li><li>gem pictures</li><li>the update check</li></ul></div>
+      <div><h3>Never</h3><ul class="never"><li>reads game memory</li><li>injects code</li><li>changes game files</li><li>sends key presses</li></ul></div>
+    </div>
+  </section>
+  <section class="install" id="C-install">
+    <h2>Install</h2>
+    <div class="tabs"><button class="on" data-t="mac">macOS</button><button data-t="win">Windows</button><button data-t="linux">Linux</button></div>
+    <div class="pane">
+      <div class="on" data-p="mac"><a class="btn" href="https://github.com/rodgons/poe-tracker/releases/latest">Download .dmg</a><ol class="dim"><li>Drag to Applications, right-click → Open the first time.</li><li>If it says "damaged": <code>xattr -dr com.apple.quarantine "/Applications/POE Tracker.app"</code></li><li>Allow <b>Input Monitoring</b> when asked, then reopen.</li></ol></div>
+      <div data-p="win"><a class="btn" href="https://github.com/rodgons/poe-tracker/releases/latest">Download -setup.exe</a><ol class="dim"><li>Run it. If SmartScreen warns: More info → Run anyway.</li></ol></div>
+      <div data-p="linux"><a class="btn" href="https://github.com/rodgons/poe-tracker/releases/latest">Download .AppImage</a><ol class="dim"><li>Make it executable and run it (X11 or XWayland).</li></ol></div>
+    </div>
+    <p class="plan" style="margin-top:1rem">Updates install themselves and are signed. Built on <a href="https://github.com/HeartofPhos/exile-leveling">exile-leveling</a> and <a href="https://github.com/Lailloken/Exile-UI">Exile-UI</a>.</p>
+  </section>
+  <footer>POE Tracker is a free fan-made tool · <a href="https://github.com/rodgons/poe-tracker">GitHub</a> · <a href="https://github.com/rodgons/poe-tracker/issues">Feedback</a><br>This product isn't affiliated with or endorsed by Grinding Gear Games in any way.</footer>
+</div>
+
+<div id="proto"><button id="prev" aria-label="Previous variant">←</button><span id="label"></span><button id="next" aria-label="Next variant">→</button></div>
+
+<script>
+const keys = ["A", "B", "C"];
+function show(k) {
+  if (!keys.includes(k)) k = "A";
+  document.querySelectorAll(".variant").forEach(v => v.classList.toggle("on", v.id === k));
+  document.getElementById("label").textContent = k + " (" + document.getElementById(k).dataset.name + ")";
+  const u = new URL(location); u.searchParams.set("variant", k); history.replaceState(null, "", u);
+  window.scrollTo(0, 0);
+}
+const cur = () => new URL(location).searchParams.get("variant") || "A";
+const step = d => show(keys[(keys.indexOf(cur()) + d + keys.length) % keys.length]);
+document.getElementById("prev").onclick = () => step(-1);
+document.getElementById("next").onclick = () => step(1);
+addEventListener("keydown", e => {
+  if (e.target.closest("input,textarea,[contenteditable]")) return;
+  if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1);
+});
+show(cur());
+
+// A: highlight the visitor's OS; C: install tabs follow the clicked OS
+const os = /Win/.test(navigator.platform) ? "win" : /Linux/.test(navigator.platform) ? "linux" : "mac";
+document.querySelector(`#A .os [data-os="${os}"]`).classList.add("mine");
+document.getElementById("A-main-dl").textContent = "Download for " + { mac: "macOS", win: "Windows", linux: "Linux" }[os];
+function tab(t) {
+  document.querySelectorAll("#C .tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+  document.querySelectorAll("#C .pane > div").forEach(p => p.classList.toggle("on", p.dataset.p === t));
+}
+document.querySelectorAll("#C .tabs button").forEach(b => b.onclick = () => tab(b.dataset.t));
+document.querySelectorAll("#C .dl .btn").forEach(b => b.addEventListener("click", () => tab({ macOS: "mac", Windows: "win", Linux: "linux" }[b.textContent])));
+</script>
+</body>
+</html>
