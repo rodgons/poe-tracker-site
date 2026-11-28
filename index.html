@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POE Tracker: your next passive points, inside Path of Exile</title>
+<meta name="description" content="A free companion app for Path of Exile 1 that shows which passive points to take next, right inside the game.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="POE Tracker">
+<meta property="og:description" content="A free companion app for Path of Exile 1 that shows which passive points to take next, right inside the game. Points tick off by themselves from the game's log.">
+<meta property="og:url" content="https://rodgons.github.io/poe-tracker-site/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b0a08">
+<link rel="preload" href="assets/fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#download">Skip to download</a>
+
+<div class="page">
+  <!-- the passive-tree path down the page: one node per section -->
+  <div class="rail" aria-hidden="true">
+    <div class="line later"></div>
+    <div class="line next"></div>
+    <div class="line taken"></div>
+  </div>
+
+  <header class="hero" data-step="0">
+    <span class="node start" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="11"/></svg></span>
+    <div class="hero-copy">
+      <p class="wordmark">POE Tracker</p>
+      <h1>Your next passive points, shown inside Path&nbsp;of&nbsp;Exile.</h1>
+      <p class="lede">A free companion app for Path of Exile 1 that shows which passive points to take next, right inside the game. Points tick off by themselves as you take them.</p>
+      <p class="who">For players levelling a character from a Path of Building build: league starters, alts, or a guide's PoB.</p>
+      <div class="actions">
+        <a class="btn" href="#download" data-dl-primary>Download for macOS</a>
+        <a class="link" href="https://github.com/rodgons/poe-tracker">Source on GitHub</a>
+      </div>
+      <p class="facts">Free and open source (GPL-3.0) · No account, no ads · <span class="beta">Beta</span> <span data-version>v0.x</span></p>
+    </div>
+
+    <figure class="demo" aria-labelledby="demo-cap">
+      <div class="panel">
+        <div class="hd"><h2>Marauder levelling</h2><span><b>Grukk</b> · <span data-demo-count></span></span></div>
+        <div class="bar"><i data-demo-bar></i></div>
+        <div class="stage" data-demo-stage></div>
+        <div class="legend" data-demo-legend></div>
+      </div>
+      <div class="demo-controls">
+        <button class="take" type="button" data-demo-take>Take point <span class="badge">1</span></button>
+        <button class="reset" type="button" data-demo-reset hidden>Start over</button>
+      </div>
+      <p class="log" aria-live="polite"><span class="log-file">Client.txt</span> <code data-demo-log>Waiting for a point…</code></p>
+      <figcaption id="demo-cap">Demo: the Corner panel as it shows in game, drawn by the app's own code from a sample Marauder build. Take a point to see it tick off.</figcaption>
+    </figure>
+  </header>
+
+  <main>
+    <section class="step" data-step="1" aria-labelledby="s1">
+      <span class="node" aria-hidden="true"></span>
+      <div class="copy">
+        <h2 id="s1">Next points, in the game</h2>
+        <p>Paste your PoB code or a pobb.in link, pick the Tree spec you're following, and name your character. Then press <kbd>Alt</kbd>+<kbd>P</kbd> (<kbd>⌥</kbd><kbd>P</kbd> on macOS) in game.</p>
+        <p>The Corner panel shows the whole spec as a Mini-tree with your next five points numbered. It only ever shows inside the game window, takes the mouse to zoom and move, and never takes the keyboard.</p>
+      </div>
+      <figure class="shot">
+        <div class="shot-slot"><span>Screenshot to come: the Corner panel in the top-right of the game, mid-campaign</span></div>
+      </figure>
+    </section>
+
+    <section class="step" data-step="2" aria-labelledby="s2">
+      <span class="node" aria-hidden="true"></span>
+      <div class="copy">
+        <h2 id="s2">It keeps up by itself</h2>
+        <p>Every time you allocate a point, the game writes a line to its own log file, <code>Client.txt</code>:</p>
+        <pre class="logline"><code>Successfully allocated passive skill id: life_regeneration1087, name: Life Regeneration</code></pre>
+        <p>POE Tracker reads that line and ticks the point off. No clicking, no alt-tabbing to PoB, nothing to update by hand. Refund a point and it's marked until your next area change confirms it.</p>
+      </div>
+      <figure class="shot">
+        <div class="shot-slot"><span>Clip to come: allocating a point in game, and the Corner panel's numbers moving on</span></div>
+      </figure>
+    </section>
+
+    <section class="step" data-step="3" aria-labelledby="s3">
+      <span class="node" aria-hidden="true"></span>
+      <div class="copy">
+        <h2 id="s3">The rest of the levelling</h2>
+        <p>Two more in-game panels, each on its own hotkey:</p>
+        <dl class="parts">
+          <dt>Guide panel <kbd>Alt</kbd>+<kbd>L</kbd></dt>
+          <dd>Walks the campaign, Acts 1–10, step by step, and moves on by itself as you enter each area. Shows which gems to take or buy at each quest, and whether the zone gives your level full experience.</dd>
+          <dt>Gem panel <kbd>Alt</kbd>+<kbd>G</kbd></dt>
+          <dd>Lists only what's left to do: gems your build is missing, gems not linked to their main skill, and gems to remove.</dd>
+        </dl>
+        <p class="also">The main window holds the rest: the whole <b>Tree</b>, your <b>Gems</b> beside the build's, the build's <b>Items</b> with trade-search links, the full <b>Guide</b>, and several <b>Loadouts</b> that switch when you change character.</p>
+      </div>
+      <figure class="shot">
+        <div class="shot-slot"><span>Screenshot to come: the Guide panel above the skill bar and the Gem panel on the right, in one frame</span></div>
+      </figure>
+    </section>
+
+    <section class="step touch" data-step="4" aria-labelledby="s4">
+      <span class="node" aria-hidden="true"></span>
+      <div class="copy wide">
+        <h2 id="s4">What it does and doesn't touch</h2>
+        <p class="plain">GGG doesn't approve any third-party tool, so no one can promise you won't be banned. Here's exactly what POE Tracker does, so you can judge for yourself.</p>
+        <div class="ledger">
+          <div>
+            <h3>It reads</h3>
+            <ul class="reads">
+              <li>the game's log file, <code>Client.txt</code></li>
+              <li>the clipboard, when you paste a build</li>
+              <li>its own window</li>
+            </ul>
+          </div>
+          <div>
+            <h3>It fetches</h3>
+            <ul class="reads">
+              <li>your own public pathofexile.com profile (passives and gear)</li>
+              <li>gem pictures from GGG's image server</li>
+              <li>a check for a newer version on GitHub</li>
+            </ul>
+          </div>
+          <div>
+            <h3>It never</h3>
+            <ul class="never">
+              <li>reads game memory</li>
+              <li>injects code</li>
+              <li>changes game files</li>
+              <li>sends key presses to the game</li>
+            </ul>
+          </div>
+        </div>
+        <p class="note">While the game is in front, the app takes only its own hotkeys; every other key, Esc included, reaches the game untouched. GGG's rules for tools are in its <a href="https://www.pathofexile.com/developer/docs">developer docs</a>.</p>
+      </div>
+    </section>
+
+    <section class="step download" data-step="5" id="download" aria-labelledby="s5">
+      <span class="node keystone" aria-hidden="true"></span>
+      <div class="copy wide">
+        <h2 id="s5">Download</h2>
+        <p class="status"><span class="beta">Beta</span> <span data-version>v0.x</span>. Tested on macOS; Windows and Linux builds are available and being tested. The builds aren't signed yet, so each system asks you to confirm the first time; the steps are below. Once installed, updates download and install themselves, and they are signed.</p>
+        <div class="systems">
+          <article class="system" data-os="mac">
+            <h3>macOS</h3>
+            <p class="state">Tested · universal <code>.dmg</code></p>
+            <a class="btn" href="https://github.com/rodgons/poe-tracker/releases/latest" data-asset="universal.dmg">Download for macOS</a>
+            <ol>
+              <li>Open the <code>.dmg</code> and drag POE Tracker to Applications.</li>
+              <li>The first time, right-click the app and choose Open. If macOS says it's damaged, run <code>xattr -dr com.apple.quarantine "/Applications/POE Tracker.app"</code> in Terminal.</li>
+              <li>macOS will ask for <b>Input Monitoring</b>. Allow it under System Settings → Privacy &amp; Security so the hotkey works, then reopen the app.</li>
+            </ol>
+          </article>
+          <article class="system" data-os="win">
+            <h3>Windows</h3>
+            <p class="state">Being tested · <code>-setup.exe</code></p>
+            <a class="btn" href="https://github.com/rodgons/poe-tracker/releases/latest" data-asset="x64-setup.exe">Download for Windows</a>
+            <ol>
+              <li>Run the installer.</li>
+              <li>If SmartScreen warns, choose More info → Run anyway.</li>
+            </ol>
+          </article>
+          <article class="system" data-os="linux">
+            <h3>Linux</h3>
+            <p class="state">Being tested · <code>.AppImage</code></p>
+            <a class="btn" href="https://github.com/rodgons/poe-tracker/releases/latest" data-asset="amd64.AppImage">Download for Linux</a>
+            <ol>
+              <li>Make the <code>.AppImage</code> executable and run it (X11 or XWayland).</li>
+            </ol>
+          </article>
+        </div>
+        <p class="note">The only official download is <a href="https://github.com/rodgons/poe-tracker/releases">GitHub Releases</a>. Then follow the <a href="https://github.com/rodgons/poe-tracker#first-run">first-run steps</a>: paste your build, pick the Tree spec, press the hotkey in game.</p>
+        <p class="note">Found a bug or have an idea? <a href="https://github.com/rodgons/poe-tracker/issues">Open an issue</a>. The Leveling guide's route comes from <a href="https://github.com/HeartofPhos/exile-leveling">exile-leveling</a> by HeartofPhos; the zone layouts are traced from <a href="https://github.com/Lailloken/Exile-UI">Exile-UI</a> by Lailloken.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <p>POE Tracker is a free fan-made tool by <a href="https://github.com/rodgons">rodgons</a> · <a href="https://github.com/rodgons/poe-tracker">GitHub</a> · GPL-3.0</p>
+  <p>This product isn't affiliated with or endorsed by Grinding Gear Games in any way.</p>
+</footer>
+
+<script src="assets/minitree.js"></script>
+<script src="assets/demo-tree.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
