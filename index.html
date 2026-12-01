@@ -76,7 +76,7 @@
         <h2 id="s2">It keeps up by itself</h2>
         <p>Every time you allocate a point, the game writes a line to its own log file, <code>Client.txt</code>:</p>
         <pre class="logline"><code>Successfully allocated passive skill id: life_regeneration1087, name: Life Regeneration</code></pre>
-        <p>POE Tracker reads that line and ticks the point off. No clicking, no alt-tabbing to PoB, nothing to update by hand. Refund a point and it's marked until your next area change confirms it.</p>
+        <p>POE Tracker reads that line and ticks the point off. No clicking, no alt-tabbing to PoB, nothing to update by hand. Mastery effects tick off the same way. Refund a point and it's marked until your next area change confirms it.</p>
       </div>
       <figure class="shot">
         <div class="shot-slot"><span>Clip to come: allocating a point in game, and the Corner panel's numbers moving on</span></div>
@@ -90,7 +90,7 @@
         <p>Two more in-game panels, each on its own hotkey:</p>
         <dl class="parts">
           <dt>Guide panel <kbd>Alt</kbd>+<kbd>L</kbd></dt>
-          <dd>Walks the campaign, Acts 1–10, step by step, and moves on by itself as you enter each area. Shows which gems to take or buy at each quest, and whether the zone gives your level full experience.</dd>
+          <dd>Walks the campaign, Acts 1–10, step by step, and moves on by itself as you enter each area. Shows which gems to take or buy at each quest, with one shop search to copy that finds them all, and whether the zone gives your level full experience. Along the way it times each act against your best, checks you haven't missed a passive point from a level or a quest, and from Act 5 shows your gear's resistances after Kitava's penalty.</dd>
           <dt>Gem panel <kbd>Alt</kbd>+<kbd>G</kbd></dt>
           <dd>Lists only what's left to do: gems your build is missing, gems not linked to their main skill, and gems to remove.</dd>
         </dl>
@@ -119,6 +119,7 @@
             <h3>It fetches</h3>
             <ul class="reads">
               <li>your own public pathofexile.com profile (passives and gear)</li>
+              <li>pathofexile.com's public league list</li>
               <li>gem pictures from GGG's image server</li>
               <li>a check for a newer version on GitHub</li>
             </ul>
@@ -172,7 +173,7 @@
           </article>
         </div>
         <p class="note">The only official download is <a href="https://github.com/rodgons/poe-tracker/releases">GitHub Releases</a>. Then follow the <a href="https://github.com/rodgons/poe-tracker#first-run">first-run steps</a>: paste your build, pick the Tree spec, press the hotkey in game.</p>
-        <p class="note">Found a bug or have an idea? <a href="https://github.com/rodgons/poe-tracker/issues">Open an issue</a>. The Leveling guide's route comes from <a href="https://github.com/HeartofPhos/exile-leveling">exile-leveling</a> by HeartofPhos; the zone layouts are traced from <a href="https://github.com/Lailloken/Exile-UI">Exile-UI</a> by Lailloken.</p>
+        <p class="note">Found a bug or have an idea? <a href="https://github.com/rodgons/poe-tracker/issues">Open an issue</a>. The Leveling guide follows the route of <a href="https://www.definitivguide.com/docs/category/path-of-exile-1">Cyclon's Definitiv Guide</a>, in our own words, with area, quest and gem data from <a href="https://github.com/HeartofPhos/exile-leveling">exile-leveling</a> by HeartofPhos.</p>
       </div>
     </section>
   </main>
