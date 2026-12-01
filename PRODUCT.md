@@ -38,7 +38,7 @@ Three things together, which a second-screen PoB or a generic overlay can't trut
 
 ## Capabilities and Constraints
 
-- App vocabulary comes from poe-tracker's `GLOSSARY.md` and must be used as written there: Corner panel, Mini-tree, Tree spec, Next points, Guide panel, Gem panel, Leveling guide, Loadout, Main window, Client log.
+- App vocabulary comes from poe-tracker's `GLOSSARY.md` and must be used as written there: Corner panel, Mini-tree, Tree spec, Next points, Guide panel, Gem panel, Leveling guide, Loadout, Main window, Client log, Run timer, Shop search.
 - What the site says, agreed in the "What is the site's core pitch?" ticket (rodgons/poe-tracker-site#4):
   - the one-liner: "A free companion app for Path of Exile 1 that shows which passive points to take next, right inside the game";
   - who it's for;
@@ -56,7 +56,7 @@ Three things together, which a second-screen PoB or a generic overlay can't trut
 - The site shares the app's identity (owner, 2026-11-28): the name POE Tracker, Path of Exile's colour palette as used in poe-tracker's `ui/theme.css`, and the app's bundled fonts (Cinzel for headings, Source Sans 3 for text; SIL OFL).
 - Never use GGG's art, textures, logos or other assets. Gem pictures appear only where they appear in the app itself, in real screenshots.
 - Voice: an announcement of a free fan tool by the player who made it. Plain and factual: no hype words, no urgency, no sales funnel, no donation banners.
-- Credit exile-leveling (route) and Exile-UI (zone layouts).
+- Credit Cyclon's Definitiv Guide (the Leveling guide's route) and exile-leveling (area, quest and gem data). The zone layouts traced from Exile-UI were removed from the app in v0.16.0, so Exile-UI is no longer credited.
 
 ## Evidence on Hand
 
