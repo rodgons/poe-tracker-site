@@ -1,9 +1,12 @@
-# Publish the static site to GitHub Pages on every push to main.
+# Publish the static site to GitHub Pages on every push to main, and every 6 hours so the
+# version and download links stamped into the page follow poe-tracker's latest release.
 name: Pages
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '17 */6 * * *'
   workflow_dispatch:
 
 permissions:
@@ -28,6 +31,10 @@ jobs:
           mkdir _site
           cp -r index.html assets LICENSE _site/
           touch _site/.nojekyll
+      - name: Stamp the latest app release into the page
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -I scripts/stamp_release.py _site/index.html
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

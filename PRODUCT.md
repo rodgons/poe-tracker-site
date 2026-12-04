@@ -49,7 +49,8 @@ Three things together, which a second-screen PoB or a generic overlay can't trut
 - The page never says the app is "safe", "allowed" or "approved". It says GGG approves no third-party tool, then lists exactly what the app does and never does, and links GGG's policy.
 - The footer carries GGG's sentence word for word: "This product isn't affiliated with or endorsed by Grinding Gear Games in any way." GitHub Releases is named as the only official download.
 - No analytics, tracking scripts or ads. English only.
-- Undecided: a custom domain; whether a guide or FAQ page is needed beyond the landing page; how the site stays current with releases.
+- Undecided: a custom domain; whether a guide or FAQ page is needed beyond the landing page.
+- Staying current with releases: the Pages deploy stamps the latest release's version and download links into the page and reruns every 6 hours; `site.js` refreshes both again in the visitor's browser. Feature copy is still updated by hand when a release adds something worth saying.
 
 ## Brand Commitments
 
